@@ -8,7 +8,7 @@ const clinics = [
   { id: '3', name: 'CareBridge Pediatric Clinic', specialty: 'Pediatrics', open: false }
 ];
 
-//browse page
+//browse page 
 router.get('/', (req, res) => {
   res.render('clinics', {
     title: 'Clinics - Charity Clinics Booking',

@@ -10,14 +10,14 @@ app.use(express.static('public'));
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
-const indexRoutes = require('./routes/home');
+const homeRoutes = require('./routes/home');
 const clinicRoutes = require('./routes/clinics');
-const aboutRoutes = require('./routes/about');
+const aboutRoutes = require('./routes/about');//import about route
 
 
-app.use('/', indexRoutes);
+app.use('/', homeRoutes);
 app.use('/clinics', clinicRoutes);
-app.use('/', aboutRoutes);
+app.use('/about', aboutRoutes);
 
 app.use((req, res) => {
   res.status(404).render('404', {

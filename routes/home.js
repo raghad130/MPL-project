@@ -7,7 +7,6 @@ router.get('/', (req, res) => {
     title: 'Home - Charity Clinics Booking',
     heading: 'Charity Clinics Booking Platform',
     description: 'Plan clinic visits in advance to reduce crowding and waiting times.',
-    showNotice: true
   });
 });
 

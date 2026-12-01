@@ -17,7 +17,7 @@ const aboutRoutes = require('./routes/about');//import about route
 
 app.use('/', homeRoutes);
 app.use('/clinics', clinicRoutes);
-app.use('/about', aboutRoutes);
+app.use('/', aboutRoutes);
 
 app.use((req, res) => {
   res.status(404).render('404', {

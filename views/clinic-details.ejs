@@ -1,16 +1,25 @@
 <%- include('./partials/header') %>
 
 <main class="container mt-4">
-  <h1><%= clinic.name %></h1>
+  <h3><%= clinic.name %></h3>
   <p class="mt-2"><strong>Specialty:</strong> <%= clinic.specialty %></p>
 
   <% if (clinic.open) { %>
     <p><span class="badge bg-success">Accepting Visits</span></p>
+    <a
+      href="/bookings/new?clinicName=<%= encodeURIComponent(clinic.name) %>&specialty=<%= encodeURIComponent(clinic.specialty) %>"
+      class="btn btn-primary mt-2 me-2"
+    >
+      Book This Clinic
+    </a>
   <% } else { %>
     <p><span class="badge bg-secondary">Currently Full</span></p>
+    <button type="button" class="btn btn-outline-secondary mt-2 me-2" disabled>
+      Clinic Full
+    </button>
   <% } %>
 
-  <a href="/clinics" class="btn btn-secondary mt-3">Back to Clinics</a>
+  <a href="/clinics" class="btn btn-secondary mt-2">Back to Clinics</a>
 </main>
 
 <%- include('./partials/footer') %>

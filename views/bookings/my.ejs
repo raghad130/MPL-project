@@ -1,0 +1,60 @@
+<%- include('../partials/header') %>
+
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">My Appointment Submissions</h1>
+    <a href="/bookings/new" class="btn btn-primary">+ New Request</a>
+  </div>
+
+  <% if (flashSuccess) { %>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+      <%= flashSuccess %>
+    </div>
+  <% } %>
+
+  <% if (bookings.length === 0) { %>
+    <div class="alert alert-info">
+      You have not submitted any clinic appointment requests yet.
+    </div>
+  <% } else { %>
+    <div class="table-responsive">
+      <table class="table table-striped table-hover align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>Ref</th>
+            <th>Clinic</th>
+            <th>Specialty</th>
+            <th>Preferred Date</th>
+            <th>Status</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% for (let booking of bookings) { %>
+            <tr>
+              <td><code><%= booking.id %></code></td>
+              <td><%= booking.clinicName %></td>
+              <td><%= booking.specialty %></td>
+              <td><%= booking.preferredDate %></td>
+              <td><span class="badge bg-secondary"><%= booking.status %></span></td>
+              <td class="text-end">
+                <form
+                  action="/bookings/<%= booking.id %>/delete"
+                  method="POST"
+                  class="d-inline"
+                  onsubmit="return confirm('Delete request <%= booking.id %>?');"
+                >
+                  <button type="submit" class="btn btn-outline-danger btn-sm">
+                    Delete
+                  </button>
+                </form>
+              </td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</div>
+
+<%- include('../partials/footer') %>

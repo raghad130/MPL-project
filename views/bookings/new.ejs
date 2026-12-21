@@ -1,0 +1,111 @@
+<%- include('../partials/header') %>
+
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <h1 class="h3 mb-3">Request a Charity Clinic Appointment</h1>
+
+      <form action="/bookings/new" method="POST" class="card card-body shadow-sm" novalidate>
+        <div class="mb-3">
+          <label for="clinicName" class="form-label">Clinic Name</label>
+          <input
+            type="text"
+            id="clinicName"
+            name="clinicName"
+            class="form-control <%= errors.clinicName ? 'is-invalid' : '' %>"
+            value="<%= formData.clinicName || '' %>"
+            required
+          >
+          <% if (errors.clinicName) { %>
+            <div class="invalid-feedback"><%= errors.clinicName %></div>
+          <% } %>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="specialty" class="form-label">Specialty</label>
+            <select
+              id="specialty"
+              name="specialty"
+              class="form-select <%= errors.specialty ? 'is-invalid' : '' %>"
+            >
+              <option value="">Choose...</option>
+              <% ['General Medicine', 'Dental Care', 'Pediatrics', 'Ophthalmology'].forEach((spec) => { %>
+                <option value="<%= spec %>" <%= formData.specialty === spec ? 'selected' : '' %>>
+                  <%= spec %>
+                </option>
+              <% }) %>
+            </select>
+            <% if (errors.specialty) { %>
+              <div class="invalid-feedback"><%= errors.specialty %></div>
+            <% } %>
+          </div>
+
+          <div class="col-md-3 mb-3">
+            <label for="preferredDate" class="form-label">Preferred Date</label>
+            <input
+              type="date"
+              id="preferredDate"
+              name="preferredDate"
+              class="form-control <%= errors.preferredDate ? 'is-invalid' : '' %>"
+              value="<%= formData.preferredDate || '' %>"
+            >
+            <% if (errors.preferredDate) { %>
+              <div class="invalid-feedback"><%= errors.preferredDate %></div>
+            <% } %>
+          </div>
+
+          <div class="col-md-3 mb-3">
+            <label for="patientAge" class="form-label">Patient Age</label>
+            <input
+              type="number"
+              id="patientAge"
+              name="patientAge"
+              min="0"
+              max="120"
+              class="form-control <%= errors.patientAge ? 'is-invalid' : '' %>"
+              value="<%= formData.patientAge || '' %>"
+            >
+            <% if (errors.patientAge) { %>
+              <div class="invalid-feedback"><%= errors.patientAge %></div>
+            <% } %>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="contactEmail" class="form-label">Contact Email</label>
+          <input
+            type="email"
+            id="contactEmail"
+            name="contactEmail"
+            class="form-control <%= errors.contactEmail ? 'is-invalid' : '' %>"
+            value="<%= formData.contactEmail || '' %>"
+          >
+          <% if (errors.contactEmail) { %>
+            <div class="invalid-feedback"><%= errors.contactEmail %></div>
+          <% } %>
+        </div>
+
+        <div class="mb-3">
+          <label for="notes" class="form-label">Symptoms / Notes</label>
+          <textarea
+            id="notes"
+            name="notes"
+            rows="3"
+            class="form-control <%= errors.notes ? 'is-invalid' : '' %>"
+          ><%= formData.notes || '' %></textarea>
+          <% if (errors.notes) { %>
+            <div class="invalid-feedback"><%= errors.notes %></div>
+          <% } %>
+        </div>
+
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-primary">Submit Request</button>
+          <a href="/bookings/my" class="btn btn-outline-secondary">View My Submissions</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

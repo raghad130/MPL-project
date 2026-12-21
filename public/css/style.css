@@ -1,22 +1,204 @@
+:root {
+  --bg-page: #f5f8fa;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eef3f7;
+  --text-main: #152230;
+  --text-muted: #5b6c7d;
+  --border-color: #dce5ee;
+  --accent: #0f766e;
+  --accent-hover: #0d5f58;
+  --accent-soft: #e6f4f1;
+  --danger: #b91c1c;
+  --danger-soft: #fef2f2;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 2px 8px rgba(21, 34, 48, 0.05);
+  --shadow-md: 0 10px 28px rgba(21, 34, 48, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
-  font-family: system-ui, -apple-system, sans-serif;
-  background-color: #71a2d37c;
-  color: #212529;
-  line-height: 1.5;
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
 }
 
-main {
-  min-height: 60vh;
+a {
+  color: var(--accent);
+  text-decoration: none;
 }
 
-.clinic-card {
-  background: #ffffff;
-  border: 1px solid #dee2e6;
-  border-radius: 8px;
-  padding: 1rem;
+a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
 }
 
-footer {
-  background-color: #ffffff;
-  color: #6c757d;
+/* Navbar / Header polish */
+.navbar,
+.site-header {
+  background: var(--bg-surface) !important;
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Main page containers */
+main.container,
+.container.py-4 {
+  max-width: 1020px;
+}
+
+.page-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 2rem;
+  box-shadow: var(--shadow-md);
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.page-header h1,
+.page-header h3 {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Status badges */
+.badge.bg-success {
+  background-color: var(--accent-soft) !important;
+  color: var(--accent-hover) !important;
+  border: 1px solid #99d5cd;
+  font-weight: 600;
+  padding: 0.42rem 0.7rem;
+  border-radius: 999px;
+}
+
+.badge.bg-secondary {
+  background-color: var(--bg-subtle) !important;
+  color: var(--text-muted) !important;
+  border: 1px solid var(--border-color);
+  font-weight: 600;
+  padding: 0.42rem 0.7rem;
+  border-radius: 999px;
+}
+
+/* Buttons */
+.btn {
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-outline-danger {
+  color: var(--danger);
+  border-color: #fecaca;
+  background-color: var(--danger-soft);
+}
+
+.btn-outline-danger:hover {
+  background-color: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+}
+
+/* Forms */
+.form-control,
+.form-select {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  padding: 0.62rem 0.8rem;
+  background-color: #fcfdfe;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--accent);
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.16);
+}
+
+/* Tables */
+.table-responsive {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+.table {
+  margin-bottom: 0;
+}
+
+.table thead th {
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.85rem 1rem;
+}
+
+.table tbody td {
+  padding: 0.9rem 1rem;
+  border-color: var(--border-color);
+  vertical-align: middle;
+}
+
+.table-hover tbody tr:hover {
+  background-color: #f7fafc;
+}
+
+code {
+  background: var(--bg-subtle);
+  color: var(--accent-hover);
+  padding: 0.18rem 0.42rem;
+  border-radius: 6px;
+  font-size: 0.86em;
+}
+
+/* Alerts */
+.alert {
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+}
+
+.alert-success {
+  background-color: var(--accent-soft);
+  border-color: #99d5cd;
+  color: var(--accent-hover);
 }

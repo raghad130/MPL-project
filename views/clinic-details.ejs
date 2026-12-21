@@ -1,25 +1,36 @@
 <%- include('./partials/header') %>
 
-<main class="container mt-4">
-  <h3><%= clinic.name %></h3>
-  <p class="mt-2"><strong>Specialty:</strong> <%= clinic.specialty %></p>
+<main class="container mt-4 mb-5">
+  <div class="page-card">
+    <div class="page-header">
+      <div>
+        <h3><%= clinic.name %></h3>
+        <p class="text-muted mb-0"><strong>Specialty:</strong> <%= clinic.specialty %></p>
+      </div>
+      <% if (clinic.open) { %>
+        <span class="badge bg-success">Accepting Visits</span>
+      <% } else { %>
+        <span class="badge bg-secondary">Currently Full</span>
+      <% } %>
+    </div>
 
-  <% if (clinic.open) { %>
-    <p><span class="badge bg-success">Accepting Visits</span></p>
-    <a
-      href="/bookings/new?clinicName=<%= encodeURIComponent(clinic.name) %>&specialty=<%= encodeURIComponent(clinic.specialty) %>"
-      class="btn btn-primary mt-2 me-2"
-    >
-      Book This Clinic
-    </a>
-  <% } else { %>
-    <p><span class="badge bg-secondary">Currently Full</span></p>
-    <button type="button" class="btn btn-outline-secondary mt-2 me-2" disabled>
-      Clinic Full
-    </button>
-  <% } %>
+    <div class="d-flex flex-wrap gap-2">
+      <% if (clinic.open) { %>
+        <a
+          href="/bookings/new?clinicName=<%= encodeURIComponent(clinic.name) %>&specialty=<%= encodeURIComponent(clinic.specialty) %>"
+          class="btn btn-primary"
+        >
+          Book This Clinic
+        </a>
+      <% } else { %>
+        <button type="button" class="btn btn-outline-secondary" disabled>
+          Clinic Full
+        </button>
+      <% } %>
 
-  <a href="/clinics" class="btn btn-secondary mt-2">Back to Clinics</a>
+      <a href="/clinics" class="btn btn-secondary">Back to Clinics</a>
+    </div>
+  </div>
 </main>
 
 <%- include('./partials/footer') %>

@@ -7,27 +7,31 @@
         <h1 class="h3">Welcome, <%= currentUser.name %></h1>
         <p class="text-muted mb-0"><%= currentUser.email %></p>
       </div>
-      <a href="/bookings/new" class="btn btn-primary">+ New Request</a>
+      <a href="#book" class="btn btn-primary">+ New Request</a>
     </div>
+
+    <% if (flashSuccess) { %>
+      <div class="alert alert-success" role="alert"><%= flashSuccess %></div>
+    <% } %>
 
     <div class="row mb-3">
       <div class="col-md-6 mb-3">
         <div class="card p-3 h-100">
           <p class="text-muted mb-1">Total requests</p>
-          <p class="h3 mb-0"><%= totalBookings %></p>
+          <p class="h3 mb-0"><%= bookings.length %></p>
         </div>
       </div>
       <div class="col-md-6 mb-3">
         <div class="card p-3 h-100">
           <p class="text-muted mb-1">Next requested date</p>
-          <p class="h3 mb-0"><%= upcoming.length ? upcoming[0].preferredDate : 'None' %></p>
+          <p class="h3 mb-0"><%= nextDate %></p>
         </div>
       </div>
     </div>
 
-    <h2 class="h5">Upcoming requests</h2>
-    <% if (upcoming.length === 0) { %>
-      <div class="alert alert-info">You have no upcoming appointment requests.</div>
+    <h2 class="h5">My bookings</h2>
+    <% if (bookings.length === 0) { %>
+      <div class="alert alert-info">You have not submitted any appointment requests yet.</div>
     <% } else { %>
       <div class="table-responsive mb-3">
         <table class="table align-middle">
@@ -37,15 +41,27 @@
               <th>Specialty</th>
               <th>Preferred Date</th>
               <th>Status</th>
+              <th class="text-end">Actions</th>
             </tr>
           </thead>
           <tbody>
-            <% for (let booking of upcoming) { %>
+            <% for (let booking of bookings) { %>
               <tr>
                 <td><%= booking.clinicName %></td>
                 <td><%= booking.specialty %></td>
                 <td><%= booking.preferredDate %></td>
                 <td><span class="badge bg-secondary"><%= booking.status %></span></td>
+                <td class="text-end">
+                  <form
+                    action="/bookings/<%= booking.id %>/delete"
+                    method="POST"
+                    class="d-inline"
+                    onsubmit="return confirm('Delete request <%= booking.id %>?');"
+                  >
+                    <input type="hidden" name="from" value="dashboard">
+                    <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+                  </form>
+                </td>
               </tr>
             <% } %>
           </tbody>
@@ -53,10 +69,10 @@
       </div>
     <% } %>
 
-    <div class="d-flex flex-wrap gap-2">
-      <a href="/bookings/my" class="btn btn-outline-secondary">Manage My Requests</a>
-      <a href="/search" class="btn btn-outline-secondary">Search Clinics</a>
-    </div>
+    <section id="book" class="border-top pt-4 mt-4">
+      <h2 class="h5 mb-3">Request a Charity Clinic Appointment</h2>
+      <%- include('./partials/booking-form') %>
+    </section>
   </div>
 </main>
 

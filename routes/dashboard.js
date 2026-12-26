@@ -17,11 +17,18 @@ router.get('/', requireAuth, (req, res) => {
     .filter((booking) => booking.preferredDate >= today)
     .sort((a, b) => a.preferredDate.localeCompare(b.preferredDate));
 
+  const flashSuccess = req.session.flashSuccess || null;
+  delete req.session.flashSuccess;
+
   res.render('dashboard', {
     title: 'My Dashboard - Charity Clinics Booking',
     currentPage: 'dashboard',
-    totalBookings: myBookings.length,
-    upcoming
+    bookings: myBookings,
+    nextDate: upcoming.length ? upcoming[0].preferredDate : 'None',
+    flashSuccess,
+    // Used by the shared booking form
+    errors: {},
+    formData: { from: 'dashboard', contactEmail: req.session.user.email }
   });
 });
 

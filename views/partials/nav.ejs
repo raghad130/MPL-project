@@ -20,6 +20,18 @@
       <li class="nav-item">
         <a class="nav-link "href="/booking-guide">Booking Guide</a>
       </li>
+      <li class="nav-item">
+        <a class="nav-link" href="/search">Search Clinics</a>
+      </li>
+      <% if (currentUser) { %>
+        <li class="nav-item">
+          <a class="nav-link" href="/dashboard">Dashboard</a>
+        </li>
+      <% } else { %>
+        <li class="nav-item">
+          <a class="nav-link" href="/login">Login</a>
+        </li>
+      <% } %>
     </ul>
   </div>
 </nav>

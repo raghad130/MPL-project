@@ -1,0 +1,74 @@
+<%- include('./partials/header') %>
+
+<main class="container py-4 mb-5">
+  <div class="page-card">
+    <div class="page-header">
+      <h1 class="h3">Search Clinics</h1>
+    </div>
+
+    <form action="/search" method="GET" class="row g-3 align-items-end mb-4">
+      <div class="col-md-3">
+        <label for="q" class="form-label fw-semibold">Clinic Name</label>
+        <input
+          type="search"
+          id="q"
+          name="q"
+          class="form-control"
+          value="<%= filters.q %>"
+          placeholder="e.g., Hope"
+        >
+      </div>
+
+      <div class="col-md-3">
+        <label for="specialty" class="form-label fw-semibold">Specialty</label>
+        <select id="specialty" name="specialty" class="form-select">
+          <option value="">All specialties</option>
+          <% for (let specialty of specialties) { %>
+            <option value="<%= specialty %>" <%= filters.specialty === specialty ? 'selected' : '' %>><%= specialty %></option>
+          <% } %>
+        </select>
+      </div>
+
+      <div class="col-md-3">
+        <label for="availability" class="form-label fw-semibold">Availability</label>
+        <select id="availability" name="availability" class="form-select">
+          <option value="">Any</option>
+          <option value="open" <%= filters.availability === 'open' ? 'selected' : '' %>>Accepting Visits</option>
+          <option value="full" <%= filters.availability === 'full' ? 'selected' : '' %>>Currently Full</option>
+        </select>
+      </div>
+
+      <div class="col-md-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Search</button>
+        <a href="/search" class="btn btn-outline-secondary">Clear</a>
+      </div>
+    </form>
+
+    <% if (results.length === 0) { %>
+      <div class="alert alert-info mb-0">No clinics match your search. Try fewer filters.</div>
+    <% } else { %>
+      <p class="text-muted"><%= results.length %> <%= results.length === 1 ? 'clinic' : 'clinics' %> found</p>
+
+      <div class="row">
+        <% for (let clinic of results) { %>
+          <div class="col-md-4 mb-3">
+            <div class="card p-3 h-100">
+              <h2 class="h5"><%= clinic.name %></h2>
+              <p class="mb-2">Specialty: <%= clinic.specialty %></p>
+
+              <% if (clinic.open) { %>
+                <span class="badge bg-success mb-2">Accepting Visits</span>
+              <% } else { %>
+                <span class="badge bg-secondary mb-2">Currently Full</span>
+              <% } %>
+
+              <a href="/clinics/<%= clinic.id %>" class="btn btn-primary btn-sm mt-auto">View Details</a>
+            </div>
+          </div>
+        <% } %>
+      </div>
+    <% } %>
+  </div>
+</main>
+
+<%- include('./partials/footer') %>

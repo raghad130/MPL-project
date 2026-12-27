@@ -1,36 +1,20 @@
-<%- include('./partials/header') %>
-
-<main class="container mt-4 mb-5">
-  <div class="page-card">
-    <div class="page-header">
-      <div>
-        <h3><%= clinic.name %></h3>
-        <p class="text-muted mb-0"><strong>Specialty:</strong> <%= clinic.specialty %></p>
-      </div>
-      <% if (clinic.open) { %>
-        <span class="badge bg-success">Accepting Visits</span>
-      <% } else { %>
-        <span class="badge bg-secondary">Currently Full</span>
-      <% } %>
-    </div>
-
-    <div class="d-flex flex-wrap gap-2">
-      <% if (clinic.open) { %>
-        <a
-          href="/bookings/new?clinicName=<%= encodeURIComponent(clinic.name) %>&specialty=<%= encodeURIComponent(clinic.specialty) %>"
-          class="btn btn-primary"
-        >
-          Book This Clinic
-        </a>
-      <% } else { %>
-        <button type="button" class="btn btn-outline-secondary" disabled>
-          Clinic Full
-        </button>
-      <% } %>
-
-      <a href="/clinics" class="btn btn-secondary">Back to Clinics</a>
-    </div>
+<%- include('partials/header') %>
+<main class="container">
+ <a href="/clinics">← All clinics</a>
+ <section class="split page-card">
+  <div class="scene"><%- include('partials/clinic-art') %></div>
+  <div class="details">
+    <span class="eyebrow"><%= clinic.specialty %></span><h1><%= clinic.name %></h1>
+    <% if (clinic.open) { %>
+     <span class="badge bg-success">Accepting visits</span>
+     <p>Choose your preferred date on the next page. The clinic still needs to confirm your appointment.</p>
+     <a class="btn btn-primary" href="/bookings/new?clinicName=<%= encodeURIComponent(clinic.name) %>&amp;specialty=<%= encodeURIComponent(clinic.specialty) %>">Book this clinic</a>
+    <% } else { %>
+     <span class="badge bg-secondary">Currently full</span>
+     <p>This clinic is not accepting new requests. Check the directory for other options.</p>
+     <a class="btn btn-primary" href="/clinics">Find another clinic</a>
+    <% } %>
   </div>
+ </section>
 </main>
-
-<%- include('./partials/footer') %>
+<%- include('partials/footer') %>

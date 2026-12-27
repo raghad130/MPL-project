@@ -1,36 +1,46 @@
-<%- include('./partials/header') %>
-
-<main class="container mt-4">
-  <h1><%= heading %></h1>
-  <p class="mb-4">Have a question about clinic availability or visit requests? Send us a message below.</p>
-
-  <form class="col-md-6">
+<%- include('partials/header') %>
+<main class="container">
+ <%- include('partials/banner',{section:'Contact us',name:'Clinic support'}) %>
+ <div class="support">
+  <aside class="page-card"><h2>Need help?</h2>
+   <p>Check which clinics are accepting visits, or follow your request after you submit it.</p>
+   <a href="/clinics">Clinic directory →</a>
+   <a href="/booking-guide">Booking guide →</a>
+   <a href="/bookings/my">My bookings →</a>
+  </aside>
+  <form class="page-card" action="/contactUs" method="post">
+    <h2>Contact form</h2>
+    <p>This demo saves messages locally. Use fictional details and leave out medical information.</p>
+    <% if (saved) { %><div class="alert alert-success" role="status">Message saved in the demo inbox.</div><% } %>
+    <% for (const e of errors) { %><div class="alert alert-danger" role="alert"><%= e.msg %></div><% } %>
+    <fieldset>
     <div class="mb-3">
       <label for="fullName" class="form-label">Full Name</label>
-      <input type="text" class="form-control" id="fullName" placeholder="Enter your full name" required>
+      <input type="text" class="form-control" id="fullName" name="fullName" value="<%= values.fullName || '' %>" placeholder="Enter your full name" required>
     </div>
 
     <div class="mb-3">
       <label for="email" class="form-label">Email Address</label>
-      <input type="email" class="form-control" id="email" placeholder="name@example.com" required>
+      <input type="email" class="form-control" id="email" name="email" value="<%= values.email || '' %>" placeholder="name@example.com" required>
     </div>
 
     <div class="mb-3">
       <label for="subject" class="form-label">Contact Topic</label>
-      <select class="form-select" id="subject">
-        <option value="general">General Inquiry</option>
-        <option value="booking">Visit Request Help</option>
-        <option value="clinic">Partner Clinic Question</option>
+      <select class="form-select" id="subject" name="subject">
+        <option value="general" <%= values.subject === "general" ? "selected" : "" %>>General Inquiry</option>
+        <option value="booking" <%= values.subject === "booking" ? "selected" : "" %>>Visit Request Help</option>
+        <option value="clinic" <%= values.subject === "clinic" ? "selected" : "" %>>Partner Clinic Question</option>
       </select>
     </div>
 
     <div class="mb-3">
       <label for="message" class="form-label">Message</label>
-      <textarea class="form-control" id="message" rows="4" placeholder="Write your message here..." required></textarea>
+      <textarea class="form-control" id="message" name="message" rows="4" placeholder="Write your message here..." maxlength="1500" required><%= values.message || '' %></textarea>
     </div>
 
-    <button type="submit" class="btn btn-primary">Send Message</button>
+    <button class="btn btn-primary" type="submit">Submit message</button>
+    </fieldset>
   </form>
+ </div>
 </main>
-
-<%- include('./partials/footer') %>
+<%- include('partials/footer') %>

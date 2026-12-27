@@ -1,6 +1,11 @@
-<footer class="container mt-5 py-3 border-top text-center">
-    <p class="mb-0">&copy; <%= new Date().getFullYear() %></p> 
-    <p class="mb-0">Charity Clinics Booking Platform</p>
-  </footer>
+</div>
+<footer><div class="container d-flex flex-wrap justify-content-between gap-3">
+ <form method="post" action="/preferences">
+   <input type="hidden" name="page" value="<%= path %>">
+   <button class="btn btn-sm btn-outline-secondary" name="textSize" value="<%= largeText ? 'normal' : 'large' %>"><%= largeText ? 'Use standard text' : 'Use larger text' %></button>
+ </form>
+ <span>© <%= new Date().getFullYear() %> Charity Clinics Booking</span>
+ <div class="d-flex gap-4"><a href="/booking-guide">Booking guide</a><a href="/contactUs">Contact us</a></div>
+</div></footer>
 </body>
 </html>

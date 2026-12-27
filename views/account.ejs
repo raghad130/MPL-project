@@ -1,0 +1,39 @@
+<%- include('partials/header') %>
+<main class="container account">
+  <%- include('partials/banner', { section: 'My account', name: 'Welcome, ' + user.fullName }) %>
+  <% if (flashSuccess) { %><p class="alert alert-success" role="status"><%= flashSuccess %></p><% } %>
+  <div class="row g-4">
+    <aside class="col-lg-4">
+      <section class="page-card overview">
+        <h2>My bookings <span class="badge rounded-pill"><%= total %></span></h2>
+        <a href="/bookings/my">View all requests →</a>
+        <hr>
+        <h3>Next requested visit</h3>
+        <% if (upcoming) { %>
+          <time datetime="<%= upcoming.preferredDate %>"><%= new Date(upcoming.preferredDate).toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric', timeZone:'UTC' }) %></time>
+          <p><%= upcoming.clinicName %><br><%= upcoming.specialty %></p>
+          <p class="small text-secondary">Awaiting clinic confirmation</p>
+          <a class="btn btn-outline-secondary btn-sm" href="/bookings/<%= upcoming.id %>/edit">Edit request</a>
+        <% } else { %>
+          <p class="text-secondary mb-0">No upcoming requests. Choose a clinic and date to get started.</p>
+        <% } %>
+        <hr>
+        <details>
+          <summary>Account details</summary>
+          <p class="mt-3"><%= user.email %><br>Member since <%= new Date(user.createdAt).toLocaleDateString('en-GB') %></p>
+          <small>Account ID · <%= user.id %></small>
+          <form action="/logout" method="post"><button class="btn btn-link text-danger px-0">Log out</button></form>
+        </details>
+      </section>
+    </aside>
+    <div class="col-lg-8">
+      <section class="page-card" id="request">
+        <h2>Request a clinic visit</h2>
+        <p class="text-secondary small">Only clinics accepting visits appear here. Use fictional details for this demo.</p>
+        <% if (Object.keys(errors).length) { %><p class="alert alert-danger" role="alert">Check the highlighted fields below.</p><% } %>
+        <%- include('partials/booking-form') %>
+      </section>
+    </div>
+  </div>
+</main>
+<%- include('partials/footer') %>

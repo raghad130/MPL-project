@@ -1,0 +1,31 @@
+  <!-- Clinic illustration, drawn inline to work without external assets. -->
+  <svg viewBox="0 0 400 265" aria-hidden="true">
+    <circle cx="228" cy="163" r="135" fill="#ffffff" opacity=".075"/>
+    <circle cx="228" cy="163" r="113" fill="none" stroke="#ffffff" opacity=".18"/>
+    <circle cx="315" cy="59" r="24" fill="#c6efe5"/>
+    <path d="M0 187Q62 119 142 173T400 144V265H0Z" fill="#419e90"/>
+    <path d="M0 205Q136 149 268 194T400 166V265H0Z" fill="#77c4b6"/>
+    <path d="M0 221H400V265H0Z" fill="#bfe6db"/>
+    <path d="M184 217H241L298 265H135Z" fill="#edf8f4"/>
+    <path fill="#c0e1dd" d="M65 135h275v84H65z"/>
+    <path fill="#e7f6f2" d="M61 129h285v10H61z"/>
+    <path fill="#82bfb6" d="M152 65h98l23 11v143H152z"/>
+    <path fill="#f7fcfb" d="M152 65h99v154h-99z"/>
+    <path fill="#0f766e" d="M195 78h13v11h11v13h-11v11h-13v-11h-11V89h11z"/>
+    <g fill="#377e83">
+      <% for(const x of [80,112,168,192,216,284,314]) { %>
+        <rect x="<%= x %>" y="151" width="17" height="22" rx="1"/>
+        <rect x="<%= x %>" y="<%= x>=168 && x<=216 ? 122 : 184 %>" width="17" height="22" rx="1"/>
+      <% } %>
+    </g>
+    <path fill="#24656b" d="M178 183h47v36h-47z"/>
+    <path stroke="#c5eee7" stroke-width="2" d="M201 183v36"/>
+    <path fill="#0f766e" d="M163 177h77v8h-77z"/>
+    <path stroke="#74ab9f" stroke-width="4" d="M168 221h67m-73 6h79"/>
+    <% for(const x of [42,354]) { %>
+      <ellipse cx="<%= x %>" cy="163" rx="22" ry="49" fill="#146359"/>
+      <path transform="translate(<%= x %> 0)" d="M0 226v-74m0 30-10-12m10 3 10-13" stroke="#91c9b6" stroke-width="2" fill="none"/>
+    <% } %>
+    <path d="M0 265V219q24-35 48 2 23-38 48 5 42-18 53 39ZM400 265v-53q-33-21-45 9-31-25-49 13-32-5-41 31Z" fill="#218679"/>
+    <path d="M0 265v-20q35-36 76 0 27-8 44 20Zm400 0v-32q-37-11-58 17-22-9-45 15Z" fill="#0b5d58"/>
+  </svg>

@@ -43,6 +43,11 @@ function mapValidationErrors(result) {
   return errors;
 }
 
+// Forms on the dashboard send from=dashboard, so return the user there
+function returnPage(req) {
+  return req.body.from === 'dashboard' ? '/dashboard' : '/bookings/my';
+}
+
 // --- Routes ---
 
 // GET /bookings/new — Display request form (with optional clinic prefill)
@@ -91,7 +96,7 @@ router.post('/new', requireAuth, bookingValidation, (req, res) => {
   tempBookings.push(newBooking);
   req.session.flashSuccess = `Appointment request ${newBooking.id} submitted.`;
 
-  return res.redirect('/bookings/my');
+  return res.redirect(returnPage(req));
 });
 
 // GET /bookings/my — List bookings for the logged-in user
@@ -119,12 +124,12 @@ router.post('/:id/delete', requireAuth, (req, res) => {
 
   if (bookingIndex === -1) {
     req.session.flashSuccess = 'Booking not found or already removed.';
-    return res.redirect('/bookings/my');
+    return res.redirect(returnPage(req));
   }
 
   const [removed] = tempBookings.splice(bookingIndex, 1);
   req.session.flashSuccess = `Appointment request ${removed.id} deleted.`;
 
-  return res.redirect('/bookings/my');
+  return res.redirect(returnPage(req));
 });
 module.exports = router;

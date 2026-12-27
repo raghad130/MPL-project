@@ -1,12 +1,6 @@
 const express = require('express');
+const clinics = require('../data/clinics');
 const router = express.Router();
-
-//data sample
-const clinics = [
-  { id: '1', name: 'Al-Amal Community Clinic', specialty: 'General Medicine', open: true },
-  { id: '2', name: 'Hope Dental & Care Center', specialty: 'Dental Care', open: true },
-  { id: '3', name: 'CareBridge Pediatric Clinic', specialty: 'Pediatrics', open: false }
-];
 
 //browse page 
 router.get('/', (req, res) => {

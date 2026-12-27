@@ -52,6 +52,8 @@ const homeRoutes = require('./routes/home');
 const clinicRoutes = require('./routes/clinics');
 const aboutRoutes = require('./routes/about');
 const bookingsRouter = require('./routes/bookings');
+const searchRoutes = require('./routes/search');
+const dashboardRoutes = require('./routes/dashboard');
 
 
 
@@ -59,6 +61,8 @@ app.use('/', homeRoutes);
 app.use('/clinics', clinicRoutes);
 app.use('/', aboutRoutes);
 app.use('/bookings', bookingsRouter);
+app.use('/search', searchRoutes);
+app.use('/dashboard', dashboardRoutes);
 
 
 app.use((req, res) => {

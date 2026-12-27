@@ -1,0 +1,21 @@
+<%- include('./partials/header') %>
+<main class="container">
+  <section class="patient-panel">
+    <%- include('./partials/patient-side', { mode: 'login' }) %>
+    <div class="patient-body">
+      <h1>Welcome back</h1>
+      <p>Log in to manage your clinic appointments.</p>
+      <% if (success) { %><div role="status" class="alert alert-success"><%= success %></div><% } %>
+      <% if (error) { %><div role="alert" class="alert alert-danger"><%= error %></div><% } %>
+      <form action="/login" method="post">
+        <label for="email">Email address</label>
+        <input required class="form-control" type="email" id="email" name="email" autocomplete="username" placeholder="name@example.com" value="<%= values.email || '' %>">
+        <label for="password">Password</label>
+        <input required class="form-control" type="password" id="password" name="password" autocomplete="current-password" placeholder="Enter your password">
+        <button class="btn btn-primary w-100">Log in</button>
+      </form>
+      <p class="patient-switch">New here? <a href="/register">Create an account</a></p>
+    </div>
+  </section>
+</main>
+<%- include('./partials/footer') %>

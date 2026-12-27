@@ -1,0 +1,30 @@
+<%- include('partials/header') %>
+<main class="container">
+  <%- include('partials/banner', { section: 'Preferences', name: 'Display settings' }) %>
+  <form class="page-card settings" action="/preferences" method="post">
+    <% if (notice) { %><div class="alert alert-success" role="status"><%= notice %></div><% } %>
+    <h2>Choose how the site looks</h2>
+    <p>This browser remembers your choices for 30 days, even after you log out.</p>
+    <div class="row g-4 my-1">
+      <% for (const [field, legend, choices, selected] of [
+        ['theme','Theme',['light','dark'],theme],
+        ['textSize','Text size',['normal','large'],largeText ? 'large' : 'normal']
+      ]) { %>
+        <fieldset class="col-md-6">
+          <legend class="h6 fw-bold"><%= legend %></legend>
+          <div class="d-flex gap-2">
+            <% for (const value of choices) { %>
+              <input class="btn-check" type="radio" name="<%= field %>" value="<%= value %>" id="<%= value %>" <%= selected === value ? 'checked' : '' %>>
+              <label class="btn option flex-fill" for="<%= value %>"><%= { light:'Light', dark:'Dark', normal:'Standard', large:'Large' }[value] %></label>
+            <% } %>
+          </div>
+        </fieldset>
+      <% } %>
+    </div>
+    <div class="d-flex flex-wrap gap-2 mt-4">
+      <button class="btn btn-primary" name="action" value="save">Save preferences</button>
+      <button class="btn btn-outline-secondary" name="action" value="reset">Restore defaults</button>
+    </div>
+  </form>
+</main>
+<%- include('partials/footer') %>

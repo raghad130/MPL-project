@@ -1,0 +1,31 @@
+<%- include('./partials/header') %>
+<main class="container">
+  <section class="patient-panel">
+    <%- include('./partials/patient-side', { mode: 'register' }) %>
+    <div class="patient-body">
+      <h1>Create your account</h1>
+      <p>Use your email to sign up for clinic visits.</p>
+      <% if (errors.length) { %>
+        <div role="alert" class="alert alert-danger">
+          <ul class="mb-0 ps-3">
+            <% for (const message of errors) { %><li><%= message %></li><% } %>
+          </ul>
+        </div>
+      <% } %>
+      <form action="/register" method="post">
+        <label for="fullName">Full name</label>
+        <input required class="form-control" id="fullName" name="fullName" autocomplete="name" minlength="2" placeholder="Enter your full name" value="<%= values.fullName || '' %>">
+        <label for="email">Email address</label>
+        <input required class="form-control" type="email" id="email" name="email" autocomplete="username" placeholder="name@example.com" value="<%= values.email || '' %>">
+        <label for="password">Password</label>
+        <input required class="form-control" type="password" id="password" name="password" minlength="8" autocomplete="new-password" placeholder="Choose a password" aria-describedby="pw-hint">
+        <small id="pw-hint">Use at least 8 characters.</small>
+        <label for="confirmPassword">Confirm password</label>
+        <input required class="form-control" type="password" id="confirmPassword" name="confirmPassword" minlength="8" autocomplete="new-password" placeholder="Repeat your password">
+        <button class="btn btn-primary w-100">Create account</button>
+      </form>
+      <p class="patient-switch">Already have an account? <a href="/login">Log in</a></p>
+    </div>
+  </section>
+</main>
+<%- include('./partials/footer') %>

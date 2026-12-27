@@ -1,21 +1,18 @@
-<%- include('./partials/header') %>
-
-<main class="container mt-4">
-  <h1><%= heading %></h1>
-  <p class="mb-4">Follow these simple steps to prepare for your charity clinic visit and minimize wait times.</p>
-
-  <div class="row">
-    <% for (let step of steps) { %>
-      <div class="col-md-4 mb-3">
-        <div class="card p-3 h-100">
-          <h5>Step <%= step.stepNumber %>: <%= step.title %></h5>
-          <p class="mb-0"><%= step.description %></p>
-        </div>
-      </div>
-    <% } %>
-  </div>
-
-  <a href="/clinics" class="btn btn-primary mt-3">Browse Clinics Now</a>
+<%- include('partials/header') %>
+<main class="container">
+ <%- include('partials/banner',{section:'Booking guide', name:'How to plan your visit'}) %>
+ <section class="page-card">
+ <% const guide = [
+   ['Choose a clinic',steps[0].description],
+   ['Review clinic details','Check the specialty and availability. Select “Book this clinic” and log in or create an account.'],
+   ['Submit your request','Enter your preferred date, age and contact email. Review your details before submitting.'],
+   ['Check your bookings','Open My bookings to see the status. A submitted request is not a confirmed appointment.'],
+   ['Prepare for your visit',steps[2].description]
+ ]; %>
+ <% guide.forEach(([name,copy],i)=>{ %>
+   <div class="step"><span class="symbol"><%= i+1 %></span><div><h2><%= name %></h2><p><%= copy %></p></div></div>
+ <% }) %>
+ <div class="actions"><a class="btn btn-primary" href="/clinics">Browse clinics</a><a href="/bookings/my">My bookings →</a></div>
+ </section>
 </main>
-
-<%- include('./partials/footer') %>
+<%- include('partials/footer') %>

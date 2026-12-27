@@ -1,0 +1,7 @@
+<%- include('partials/header') %>
+<main class="container">
+  <%- include('partials/banner',{section:'Search',name:'Search clinics'}) %>
+  <p>Enter a name or specialty and narrow the results by availability.</p>
+  <%- include('partials/clinic-search', { endpoint: '/search' }) %>
+</main>
+<%- include('partials/footer') %>

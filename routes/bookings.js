@@ -1,130 +1,93 @@
-const express = require('express');
-const { body, validationResult } = require('express-validator');
+const router = require('express').Router();
+const { body, validationResult, matchedData } = require('express-validator');
 const { requireAuth } = require('../middleware/auth');
-const tempBookings = require('../data/tempBookings');
+const Booking = require('../models/Booking');
+const { dashboard, available, today } = require('../controllers/dashboard');
 
-const router = express.Router();
+router.use(requireAuth);
 
-// --- Validation Rules ---
-const bookingValidation = [
-  body('clinicName')
-    .trim()
-    .isLength({ min: 3, max: 100 })
-    .withMessage('Clinic name must be between 3 and 100 characters.'),
-  body('specialty')
-    .trim()
-    .notEmpty()
-    .withMessage('Please select a clinic specialty.'),
-  body('preferredDate')
-    .notEmpty()
-    .withMessage('Preferred date is required.'),
-  body('patientAge')
-    .isInt({ min: 0, max: 120 })
-    .withMessage('Patient age must be a number between 0 and 120.'),
-  body('contactEmail')
-    .trim()
-    .isEmail()
-    .withMessage('Please enter a valid contact email.'),
-  body('notes')
-    .optional({ checkFalsy: true })
-    .trim()
-    .isLength({ max: 400 })
-    .withMessage('Notes cannot exceed 400 characters.')
+const validate = [
+  body('clinicName').isString().bail().isIn(available.map(c => c.name))
+    .withMessage('Select a clinic accepting visits.'),
+  body('preferredDate').isString().bail().matches(/^\d{4}-\d{2}-\d{2}$/)
+    .isISO8601({ strict: true }).custom(value => value >= today())
+    .withMessage('Choose today or a later day.'),
+  body('patientAge').isInt({ min: 0, max: 120 }).withMessage('Enter an age from 0 to 120.').toInt(),
+  body('contactEmail').isString().bail().trim().isLength({ max: 254 }).isEmail()
+    .withMessage('Enter a valid email address.'),
+  body('notes').optional().isString().bail().trim().isLength({ max: 400 })
+    .withMessage('Use at most 400 characters.')
 ];
 
-// --- Helpers ---
-function mapValidationErrors(result) {
-  const errors = {};
-  result.array().forEach((err) => {
-    if (!errors[err.path]) {
-      errors[err.path] = err.msg;
-    }
+function form(res, formData, id = '', errors = {}) {
+  res.render('bookings/new', {
+    title: id ? 'Edit appointment' : 'Request a clinic visit',
+    formData, id, errors, available, today: today()
   });
-  return errors;
 }
 
-// --- Routes ---
-
-// GET /bookings/new — Display request form (with optional clinic prefill)
-router.get('/new', requireAuth, (req, res) => {
-  const formData = {
-    clinicName: req.query.clinicName || '',
-    specialty: req.query.specialty || ''
-  };
-
-  res.render('bookings/new', {
-    title: 'Request Clinic Appointment',
-    currentPage: 'submit-booking',
-    errors: {},
-    formData,
-    flashMessage: null
+function missing(res) {
+  return res.status(404).render('404', {
+    title: 'Booking unavailable', message: 'This booking is unavailable.'
   });
+}
+
+// Scope every database operation to the signed-in account.
+function owner(req) {
+  return { _id: req.params.id, userId: req.session.userId };
+}
+router.param('id', (req, res, next, id) => {
+  if (!/^[a-f0-9]{24}$/i.test(id)) return missing(res);
+  next();
 });
 
-// POST /bookings/new — Validate, store temporarily, redirect (PRG)
-router.post('/new', requireAuth, bookingValidation, (req, res) => {
-  const result = validationResult(req);
-
-  if (!result.isEmpty()) {
-    return res.status(400).render('bookings/new', {
-      title: 'Request Clinic Appointment',
-      currentPage: 'submit-booking',
-      errors: mapValidationErrors(result),
-      formData: req.body,
-      flashMessage: null
-    });
-  }
-
-  const newBooking = {
-    id: `BK-${Date.now().toString().slice(-4)}`,
-    userId: req.session.user.id,
-    clinicName: req.body.clinicName,
-    specialty: req.body.specialty,
-    preferredDate: req.body.preferredDate,
-    patientAge: Number(req.body.patientAge),
-    contactEmail: req.body.contactEmail,
-    notes: req.body.notes || '',
-    status: 'Submitted (Temp)',
-    createdAt: new Date().toISOString().slice(0, 10)
-  };
-
-  tempBookings.push(newBooking);
-  req.session.flashSuccess = `Appointment request ${newBooking.id} submitted.`;
-
-  return res.redirect('/bookings/my');
+router.get('/new', (req, res) => {
+  form(res, { clinicName: req.query.clinicName, contactEmail: res.locals.currentUser.email });
 });
 
-// GET /bookings/my — List bookings for the logged-in user
-router.get('/my', requireAuth, (req, res) => {
-  const userId = req.session.user.id;
-  const myBookings = tempBookings.filter((booking) => booking.userId === userId);
-
-  const flashSuccess = req.session.flashSuccess || null;
+router.get('/my', async (req, res) => {
+  const bookings = await Booking.find({ userId: req.session.userId }).sort({ createdAt: -1 });
+  const flashSuccess = req.session.flashSuccess;
   delete req.session.flashSuccess;
-
-  res.render('bookings/my', {
-    title: 'My Clinic Submissions',
-    currentPage: 'my-submissions',
-    bookings: myBookings,
-    flashSuccess
-  });
+  res.render('bookings/my', { title: 'My bookings', bookings, flashSuccess });
 });
 
-// POST /bookings/:id/delete — Remove a booking owned by the logged-in user
-router.post('/:id/delete', requireAuth, (req, res) => {
-  const userId = req.session.user.id;
-  const bookingIndex = tempBookings.findIndex(
-    (booking) => booking.id === req.params.id && booking.userId === userId
-  );
+router.get('/:id/edit', async (req, res) => {
+  const booking = await Booking.findOne(owner(req));
+  if (!booking) return missing(res);
+  form(res, booking, booking.id);
+});
 
-  if (bookingIndex === -1) {
-    req.session.flashSuccess = 'Booking not found or already removed.';
-    return res.redirect('/bookings/my');
+router.post(['/new', '/:id/edit'], validate, async (req, res) => {
+  const fromDashboard = !req.params.id && req.body.from === 'dashboard';
+  const result = validationResult(req);
+  if (!result.isEmpty()) {
+    const errors = {};
+    for (const field of Object.keys(result.mapped())) {
+      errors[field] = field === 'preferredDate' ? 'Select a valid date from today onwards.'
+        : result.mapped()[field].msg;
+    }
+    if (fromDashboard) return dashboard(req, res.status(400), errors);
+    return form(res.status(400), req.body, req.params.id, errors);
   }
-
-  const [removed] = tempBookings.splice(bookingIndex, 1);
-  req.session.flashSuccess = `Appointment request ${removed.id} deleted.`;
-
-  return res.redirect('/bookings/my');
+  const data = matchedData(req);
+  data.specialty = available.find(c => c.name === data.clinicName).specialty;
+  if (req.params.id) {
+    const updated = await Booking.findOneAndUpdate(owner(req), { $set: data }, { runValidators: true });
+    if (!updated) return missing(res);
+    req.session.flashSuccess = 'Appointment request updated.';
+  } else {
+    await Booking.create({ ...data, userId: req.session.userId });
+    req.session.flashSuccess = 'Appointment request submitted.';
+  }
+  res.redirect(fromDashboard ? '/account' : '/bookings/my');
 });
+
+router.post('/:id/delete', async (req, res) => {
+  const removed = await Booking.findOneAndDelete(owner(req));
+  if (!removed) return missing(res);
+  req.session.flashSuccess = 'Appointment request deleted.';
+  res.redirect('/bookings/my');
+});
+
 module.exports = router;

@@ -39,12 +39,28 @@ router.get('/booking-guide', (req, res) => {
   });
 });
 
-//contact us page
+const { body, matchedData, validationResult } = require('express-validator');
+const Message = require('../models/Message');
+
 router.get('/contactUs', (req, res) => {
-  res.render('contactUs', {
-    title: 'Contact Us - Charity Clinics Booking',
-    heading: 'Clinic Support & Information'
-  });
+  const saved = req.session.messageSaved;
+  delete req.session.messageSaved;
+  res.render('contactUs', { title: 'Clinic support', saved, errors: [], values: {} });
+});
+
+router.post('/contactUs', [
+  body('fullName').isString().bail().trim().isLength({ min: 2, max: 100 }).withMessage('Enter a name of 2–100 characters.'),
+  body('email').isString().bail().trim().isLength({ max: 254 }).isEmail().withMessage('Enter a valid email.'),
+  body('subject').isString().bail().isIn(['general', 'booking', 'clinic']).withMessage('Select a topic.'),
+  body('message').isString().bail().trim().isLength({ min: 1, max: 1500 }).withMessage('Enter a message of 1–1500 characters.')
+], async (req, res) => {
+  const errors = validationResult(req).array({ onlyFirstError: true });
+  if (errors.length) {
+    return res.status(400).render('contactUs', { title: 'Clinic support', errors, values: req.body, saved: false });
+  }
+  await Message.create(matchedData(req));
+  req.session.messageSaved = true;
+  res.redirect('/contactUs');
 });
 
 module.exports = router;

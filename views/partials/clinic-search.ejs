@@ -1,0 +1,25 @@
+ <form class="filters" method="get" action="<%= endpoint %>" role="search">
+   <label>Clinic or specialty<input class="form-control" name="q" value="<%= q %>" maxlength="100" type="search" placeholder="Search by name or specialty"></label>
+   <label>Specialty
+     <select name="specialty" class="form-select">
+       <option value="">All specialties</option>
+       <% for (const item of specialties) { %>
+         <option value="<%= item %>" <%= item === specialty ? 'selected' : '' %>><%= item %></option>
+       <% } %>
+     </select>
+   </label>
+   <label>Availability<select name="availability" class="form-select"><option value="">All clinics</option><option value="open" <%= availability === "open" ? "selected" : "" %>>Accepting visits</option><option value="full" <%= availability === "full" ? "selected" : "" %>>Currently full</option></select></label>
+   <button class="btn btn-primary">Search</button>
+   <a href="<%= endpoint %>">Reset</a>
+ </form>
+ <p id="resultCount" role="status"><%= clinics.length ? clinics.length + (clinics.length === 1 ? ' clinic' : ' clinics') : 'No matching clinics. Try another specialty or reset the filters.' %></p>
+ <div class="tiles">
+ <% for(const c of clinics){ %>
+  <section class="tile clinic" data-state="<%= c.open?'open':'full' %>">
+    <div class="d-flex gap-2 align-items-center justify-content-between"><span class="symbol"><%- include('icon',{kind:c.specialty==='Dental Care'?'dental':c.specialty==='Pediatrics'?'child':'care'}) %></span>
+    <span class="badge <%= c.open?'bg-success':'bg-secondary' %>"><%= c.open?'Accepting visits':'Currently full' %></span></div>
+    <h2><%= c.name %></h2><p><%= c.specialty %></p>
+    <a href="/clinics/<%= c.id %>">View details →</a>
+  </section>
+ <% } %>
+ </div>

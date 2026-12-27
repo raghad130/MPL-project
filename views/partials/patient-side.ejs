@@ -1,0 +1,14 @@
+
+<div class="patient-side">
+  <div class="patient-copy">
+    <small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 2v6m8-6v6M9 15l2 2 4-4"/></svg>Patient portal</small>
+    <% if (mode === 'account') { %>
+      <b>Your clinic visits</b><p>Request an appointment or check the status of a previous request.</p>
+    <% } else if (mode === 'register') { %>
+      <b>Plan your first visit</b><p>Find a clinic, choose a date and keep track of your requests in one place.</p>
+    <% } else { %>
+      <b>Your next visit</b><p>Check your appointment requests or book a visit with another clinic.</p>
+    <% } %>
+  </div>
+  <%- include('clinic-art') %>
+</div>

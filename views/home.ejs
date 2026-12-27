@@ -1,10 +1,26 @@
-<%- include('./partials/header') %>
-
-<main class="container mt-4">
-  <h1><%= heading %></h1>
-  <p><%= description %></p>
-  <a href="/clinics" class="btn btn-primary mt-2">Browse Clinics</a>
-  
+<%- include('partials/header') %>
+<main class="container">
+  <section class="hero">
+    <div>
+      <span class="eyebrow">Community care</span>
+      <h1>Find a clinic.<br>Plan your visit.</h1>
+      <p><%= description %></p>
+      <div class="actions">
+        <a class="btn btn-light" href="/clinics">Browse clinics <%- include('partials/icon',{kind:'arrow'}) %></a>
+        <a class="btn btn-outline-light" href="<%= currentUser ? '/bookings/my' : '/booking-guide' %>"><%= currentUser ? 'My bookings' : 'How it works' %></a>
+      </div>
+    </div>
+    <%- include('partials/clinic-art') %>
+  </section>
+  <h2 class="section-title">Your visit in three steps</h2>
+  <div class="tiles">
+    <% for(const [kind,name,copy,url] of [
+      ['clinic','Choose a clinic','Compare specialties and see which clinics are accepting requests.','/clinics'],
+      ['visit','Request a visit','Pick a preferred date and add your contact details.','/bookings/new'],
+      ['list','Track your request','Check your request status and review your booking details.','/bookings/my']
+    ]) { %>
+      <a class="tile" href="<%= url %>"><span class="symbol"><%- include('partials/icon',{kind}) %></span><h3><%= name %> <span>→</span></h3><p><%= copy %></p></a>
+    <% } %>
+  </div>
 </main>
-
-<%- include('./partials/footer') %>
+<%- include('partials/footer') %>
